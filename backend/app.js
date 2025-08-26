@@ -18,7 +18,7 @@ dbClient.connect()
 app.get('/api', async (req, res) => {
   try {
     const result = await dbClient.query('SELECT NOW() AS time');
-    res.send(`Hello from Express + Postgres! Server time: ${result.rows[0].time}`);
+  res.json({ time: result.rows[0].time });
   } catch (err) {
     console.error('DB query error:', err);
     res.status(500).send('Database error');

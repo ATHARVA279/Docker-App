@@ -5,8 +5,8 @@ function App() {
 
   useEffect(() => {
     fetch('/api')
-      .then((res) => res.text())
-      .then((data) => setMessage(data))
+      .then((res) => res.json())
+      .then((data) => setMessage(data.time))
       .catch((err) => console.error('Error fetching from backend:', err));
   }, []);
 
